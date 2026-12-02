@@ -1,0 +1,33 @@
+[workspace]
+resolver = "3"
+members = ["dsp", "app"]
+default-members = ["app"]
+
+[workspace.package]
+version = "0.2.0"
+edition = "2024"
+license = "MIT"
+publish = false
+
+[workspace.dependencies]
+# termmd's crates for embedded apps, audio for sound in,
+# and view2dplus for drawing.
+# Cargo.lock pins the commit. To build against local checkouts instead, see AGENTS.md.
+termmd-surface = { git = "https://github.com/sawdustandswarf/termmd" }
+termmd-vulkan = { git = "https://github.com/sawdustandswarf/termmd" }
+audio = { git = "https://github.com/sawdustandswarf/audio" }
+# view2dplus's 2D vector graphics, for everything specan draws.
+view2dplus-vector = { git = "https://github.com/sawdustandswarf/view2dplus" }
+
+[workspace.lints.rust]
+unsafe_op_in_unsafe_fn = "deny"
+missing_debug_implementations = "warn"
+
+[workspace.lints.clippy]
+undocumented_unsafe_blocks = "warn"
+
+[profile.release]
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+debug = "line-tables-only"

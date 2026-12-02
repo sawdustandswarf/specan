@@ -1,0 +1,16 @@
+[package]
+name = "specan"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+view2dplus-vector.workspace = true
+specan-dsp = { path = "../dsp" }
+audio.workspace = true
+termmd-surface.workspace = true
+termmd-vulkan.workspace = true
